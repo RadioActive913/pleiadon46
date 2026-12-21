@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Κοινόχρηστα Πλειάδων 46</title>
+<meta name="claude:search" content="Σελίδα ενημέρωσης ιδιοκτητών πολυκατοικίας για τα μηνιαία κοινόχρηστα. Δείχνει τι οφείλει κάθε ιδιοκτήτης τον τρέχοντα μήνα, την ημερομηνία εξόφλησης, τα έξοδα του μήνα και πώς μοιράστηκαν, το υπόλοιπο του κοινού λογαριασμού και το ιστορικό ανά μήνα. Καθαρή, λευκή σελίδα σαν ενημερωτικό σημείωμα διαχειριστή, μόνο για ανάγνωση.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#5b6170,#9aa1ae);--line:light-dark(#e3e6ec,#262b35);--soft:light-dark(#f4f6f9,#171b22);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.05;margin:0}h2{font-size:26px;margin-bottom:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.small{font-size:13px;color:var(--mute)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:28px 0 0}
+.top h1{font-size:clamp(32px,6vw,52px)}
+.top .sub{margin:10px 0 0;font-size:18px;opacity:.92}
+.due{display:inline-flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:18px 0 26px;background:#fff;color:#10131a;padding:10px 16px;border-radius:6px}
+.due b{color:#c1121f;font-size:20px}
+.owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding:0 0 30px}
+.card{background:var(--bg);color:var(--ink);border-radius:8px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.card .who{font-weight:600;font-size:17px}
+.card .amt{font-size:38px;font-weight:700;line-height:1.1}
+.card .st{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin-top:4px}
+.st.owe{background:light-dark(#fde8ea,#3a1518);color:var(--red)}
+.st.paid{background:light-dark(#e4f3ea,#12301f);color:var(--ok)}
+.st.credit{background:light-dark(#e3eef9,#132840);color:var(--blue)}
+.card .lines{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.card .lines div{display:flex;justify-content:space-between;gap:10px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>Κοινόχρηστα Πλειάδων 46</h1>
+    <p class="sub" id="month-line"></p>
+    <div class="due" id="due-box"></div>
+    <div class="owners" id="owners"></div>
+  </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px}
+.kpi .v{font-size:34px;font-weight:700;line-height:1.1}
+.kpi .l{font-weight:600}
+.kpi.main .v{color:var(--blue)}
+</style>
+<section>
+  <div class="wrap">
+    <h2>Ο κοινός λογαριασμός</h2>
+    <div class="kpis" id="kpis"></div>
+    <p class="small" id="kpi-note"></p>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right}
+tfoot td{font-weight:700;border-bottom:0}
+.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--red)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
+</style>
+<section>
+  <div class="wrap">
+    <h2 id="exp-title">Τα έξοδα του μήνα</h2>
+    <table class="stack" id="exp"></table>
+    <p class="small">Χιλιοστά: το ποσό μοιράζεται ανάλογα με τα χιλιοστά κάθε διαμερίσματος. Ισόποσα: μοιράζεται εξίσου στους 4.</p>
+  </div>
+</section>
+
+<style>
+.hist{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:150px minmax(0,1fr) 100px;gap:12px;align-items:center}
+.hrow .m{font-weight:600}
+.hrow .track{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.hrow .track i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+@media(max-width:600px){.hrow{grid-template-columns:minmax(0,1fr) auto}.hrow .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section>
+  <div class="wrap">
+    <h2>Ιστορικό κοινοχρήστων</h2>
+    <div class="legend" id="legend"></div>
+    <div class="hist" id="hist"></div>
+    <p class="small">Όλοι οι προηγούμενοι μήνες έχουν εξοφληθεί.</p>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.rules ul{margin:0;padding-left:20px}.rules li{margin-bottom:8px}
+footer{padding:26px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section>
+  <div class="wrap rules">
+    <div>
+      <h2>Χιλιοστά</h2>
+      <table id="mil"></table>
+    </div>
+    <div>
+      <h2>Πώς μοιράζονται</h2>
+      <ul>
+        <li><b>Με χιλιοστά:</b> ρεύμα κοινοχρήστων (Protergia), συντήρηση ασανσέρ, κηπουρός, επισκευές.</li>
+        <li><b>Ισόποσα στους 4:</b> καθαρισμός κτιρίου και νερό (ΕΥΔΑΠ).</li>
+        <li>Όποιος πληρώνει έξοδο για την πολυκατοικία από τη δική του τσέπη, το ποσό αφαιρείται από τα κοινόχρηστά του. Ό,τι περισσεύει μένει πιστωτικό για τους επόμενους μήνες.</li>
+        <li>Στην κατάθεση, βάλτε αιτιολογία με μήνα και όνομα, π.χ. <i id="ref-ex"></i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap small" id="foot"></div>
+</footer>
+
+<script>
+{
+const D = {
+  month: "Δεκεμβρίου 2026",
+  monthShort: "Δεκέμβριος 2026",
+  due: "30/12/2026",
+  updated: "21/12/2026",
+  refEx: "KOINOXRISTA DEKEMVRIOU ANNA MARIA",
+  wallet: 237.58, reserve: 143.32, pendingIn: 246.79, pendingOut: 125.00, credits: 216.05,
+  owners: [
+    {name:"Άννα Μαρία Ζιράφογλου", mil:195.00, prev:6.84, month:107.26, paid:0, bal:114.10, prevNote:"Υπόλοιπο Νοεμβρίου"},
+    {name:"Θέμις Κανικλίδου", mil:273.75, prev:0, month:144.50, paid:144.50, bal:0, paidNote:"Κατάθεση 21/12"},
+    {name:"Νατάσα Κανικλίδου", mil:282.50, prev:-104.70, month:148.65, paid:260.00, bal:-216.05, prevNote:"Πιστωτικό Νοεμβρίου", paidNote:"Πλήρωσε τον κηπουρό"},
+    {name:"Mr. Awu", mil:248.75, prev:0, month:132.69, paid:0, bal:132.69}
+  ],
+  expenses: [
+    {what:"Ρεύμα κοινοχρήστων — Protergia", note:"Περίοδος 06/10–08/11/2026", amt:148.10, how:"Χιλιοστά", split:[28.88,40.54,41.84,36.84], status:"Πληρώθηκε 19/12"},
+    {what:"Καθαρισμός κτιρίου — Κ. Σεφέρ", note:"Δεκέμβριος", amt:60.00, how:"Ισόποσα", split:[15,15,15,15], status:"Πληρώνεται στο τέλος του μήνα"},
+    {what:"Συντήρηση ασανσέρ — Σίσκας", note:"Δεκέμβριος", amt:65.00, how:"Χιλιοστά", split:[12.68,17.79,18.36,16.17], status:"Προς πληρωμή"},
+    {what:"Κηπουρός", note:"Νοέμβριος + Δεκέμβριος", amt:260.00, how:"Χιλιοστά", split:[50.70,71.17,73.45,64.68], status:"Πληρώθηκε από Νατάσα"}
+  ],
+  history: [
+    {m:"Δεκέμβριος 2026", v:[107.26,144.50,148.65,132.69], open:true},
+    {m:"Νοέμβριος 2026", v:[111.84,150.95,155.30,138.54]},
+    {m:"Οκτώβριος 2026", v:[64.66,78.08,79.58,73.82]},
+    {m:"Σεπτέμβριος 2026", v:[48.40,61.88,63.38,57.60]},
+    {m:"Αύγουστος 2026", v:[40.46,53.78,55.25,49.55]},
+    {m:"Ιούλιος 2026", v:[47.74,60.95,62.42,56.75]},
+    {m:"Ιούνιος 2026", v:[20.35,28.57,29.48,25.96]},
+    {m:"Μάιος 2026", v:[70.47,92.86,95.36,85.76]}
+  ]
+};
+const short = ["Άννα Μαρία","Θέμις","Νατάσα","Mr. Awu"];
+const colors = ["#0b4f8a","#c1121f","#d9822b","#5a7d3a"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => n.toLocaleString("el-GR",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
+const $ = id => document.getElementById(id);
+
+$("month-line").textContent = "Κοινόχρηστα " + D.month;
+$("due-box").innerHTML = `<span>Εξόφληση έως</span><b class="num">${esc(D.due)}</b>`;
+
+$("owners").innerHTML = D.owners.map(o => {
+  const st = o.bal > 0.004 ? ["owe","Εκκρεμεί"] : o.bal < -0.004 ? ["credit","Πιστωτικό"] : ["paid","Εξοφλήθηκε"];
+  const big = o.bal < -0.004 ? "0,00 €" : eur(Math.max(o.bal,0));
+  const lines = [["Κοινόχρηστα μήνα", eur(o.month)]];
+  if (o.prev) lines.unshift([o.prevNote || "Προηγούμενο υπόλοιπο", eur(o.prev)]);
+  if (o.paid) lines.push([o.paidNote || "Καταβλήθηκαν", "−" + eur(o.paid)]);
+  if (o.bal < -0.004) lines.push(["Πιστωτικό για τους επόμενους μήνες", eur(-o.bal)]);
+  return `<div class="card">
+    <div class="who">${esc(o.name)}</div>
+    <div class="amt num">${big}</div>
+    <span class="st ${st[0]}">${st[1]}</span>
+    <div class="lines">${lines.map(l => `<div><span>${esc(l[0])}</span><span class="num">${esc(l[1])}</span></div>`).join("")}</div>
+  </div>`;
+}).join("");
+
+const k = [
+  ["Υπόλοιπο λογαριασμού σήμερα", D.wallet, ""],
+  ["Αναμένονται από ιδιοκτήτες", D.pendingIn, ""],
+  ["Λογαριασμοί προς πληρωμή", D.pendingOut, ""],
+  ["Καθαρό αποθεματικό", D.reserve, "main"]
+];
+$("kpis").innerHTML = k.map(x => `<div class="kpi ${x[2]}"><div class="l">${esc(x[0])}</div><div class="v num">${eur(x[1])}</div></div>`).join("");
+$("kpi-note").textContent = `Καθαρό αποθεματικό = υπόλοιπο λογαριασμού + όσα αναμένονται από ιδιοκτήτες − λογαριασμοί προς πληρωμή − πιστωτικά ιδιοκτητών (${eur(D.credits)}). Ενημέρωση: ${D.updated}.`;
+
+$("exp-title").textContent = "Τα έξοδα του " + D.month.replace(/ \d+$/, "");
+const total = D.expenses.reduce((s,e) => s + e.amt, 0);
+const maxAmt = Math.max(...D.expenses.map(e => e.amt));
+$("exp").innerHTML = `<thead><tr><th>Έξοδο</th><th class="r">Ποσό</th><th>Τρόπος</th>${short.map(s => `<th class="r">${esc(s)}</th>`).join("")}<th>Κατάσταση</th></tr></thead>
+<tbody>${D.expenses.map(e => `<tr>
+  <td><b>${esc(e.what)}</b><div class="small">${esc(e.note)}</div><div class="bar"><i style="width:${(e.amt/maxAmt*100).toFixed(1)}%"></i></div></td>
+  <td class="r num">${eur(e.amt)}</td>
+  <td><span class="tag">${esc(e.how)}</span></td>
+  ${e.split.map(v => `<td class="r num">${eur(v)}</td>`).join("")}
+  <td class="small">${esc(e.status)}</td></tr>`).join("")}</tbody>
+<tfoot><tr><td>Σύνολο</td><td class="r num">${eur(total)}</td><td></td>${short.map((s,i) => `<td class="r num">${eur(D.expenses.reduce((a,e) => a + e.split[i], 0))}</td>`).join("")}<td></td></tr></tfoot>`;
+
+$("legend").innerHTML = short.map((s,i) => `<span style="--c:${colors[i]}">${esc(s)}</span>`).join("");
+const maxH = Math.max(...D.history.map(h => h.v.reduce((a,b) => a + b, 0)));
+$("hist").innerHTML = D.history.map(h => {
+  const sum = h.v.reduce((a,b) => a + b, 0);
+  return `<div class="hrow" title="${esc(h.v.map((v,i) => short[i] + ": " + eur(v)).join(" · "))}">
+    <div class="m">${esc(h.m)}${h.open ? ' <span class="tag">τρέχων</span>' : ""}</div>
+    <div class="track" style="width:${(sum/maxH*100).toFixed(1)}%">${h.v.map((v,i) => `<i style="width:${(v/sum*100).toFixed(2)}%;background:${colors[i]}"></i>`).join("")}</div>
+    <div class="num" style="text-align:right">${eur(sum)}</div></div>`;
+}).join("");
+
+$("mil").innerHTML = `<thead><tr><th>Ιδιοκτήτης</th><th class="r">Χιλιοστά</th><th class="r">Ποσοστό</th></tr></thead><tbody>${D.owners.map(o => `<tr><td>${esc(o.name)}</td><td class="r num">${o.mil.toFixed(2).replace(".", ",")}</td><td class="r num">${(o.mil/10).toFixed(2).replace(".", ",")}%</td></tr>`).join("")}</tbody>`;
+$("ref-ex").textContent = D.refEx;
+$("foot").textContent = `Διαχείριση: Ριρής · Τελευταία ενημέρωση ${D.updated}`;
+}
+</script>
+</body>
+</html>
