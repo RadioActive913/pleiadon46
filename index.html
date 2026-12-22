@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Κοινόχρηστα Πλειάδων 46</title>
 <meta name="claude:search" content="Σελίδα ενημέρωσης ιδιοκτητών πολυκατοικίας για τα μηνιαία κοινόχρηστα. Δείχνει τι οφείλει κάθε ιδιοκτήτης τον τρέχοντα μήνα, την ημερομηνία εξόφλησης, τα έξοδα του μήνα και πώς μοιράστηκαν, το υπόλοιπο του κοινού λογαριασμού και το ιστορικό ανά μήνα. Καθαρή, λευκή σελίδα σαν ενημερωτικό σημείωμα διαχειριστή, μόνο για ανάγνωση.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -136,42 +139,13 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line)}
 
 <script>
 {
-const D = {
-  month: "Δεκεμβρίου 2026",
-  monthShort: "Δεκέμβριος 2026",
-  due: "30/12/2026",
-  updated: "22/12/2026",
-  refEx: "KOINOXRISTA DEKEMVRIOU ANNA MARIA",
-  wallet: 345.58, reserve: 143.32, pendingIn: 138.79, pendingOut: 125.00, credits: 216.05,
-  owners: [
-    {name:"Άννα Μαρία Ζιράφογλου", mil:195.00, prev:6.84, month:107.26, paid:108.00, bal:6.10, prevNote:"Υπόλοιπο Νοεμβρίου", paidNote:"Κατάθεση 22/12"},
-    {name:"Θέμις Κανικλίδου", mil:273.75, prev:0, month:144.50, paid:144.50, bal:0, paidNote:"Κατάθεση 21/12"},
-    {name:"Νατάσα Κανικλίδου", mil:282.50, prev:-104.70, month:148.65, paid:260.00, bal:-216.05, prevNote:"Πιστωτικό Νοεμβρίου", paidNote:"Πλήρωσε τον κηπουρό"},
-    {name:"Mr. Awu", mil:248.75, prev:0, month:132.69, paid:0, bal:132.69}
-  ],
-  expenses: [
-    {what:"Ρεύμα κοινοχρήστων — Protergia", note:"Περίοδος 06/10–08/11/2026", amt:148.10, how:"Χιλιοστά", split:[28.88,40.54,41.84,36.84], status:"Πληρώθηκε 19/12"},
-    {what:"Καθαρισμός κτιρίου — Κ. Σεφέρ", note:"Δεκέμβριος", amt:60.00, how:"Ισόποσα", split:[15,15,15,15], status:"Πληρώνεται στο τέλος του μήνα"},
-    {what:"Συντήρηση ασανσέρ — Σίσκας", note:"Δεκέμβριος", amt:65.00, how:"Χιλιοστά", split:[12.68,17.79,18.36,16.17], status:"Προς πληρωμή"},
-    {what:"Κηπουρός", note:"Νοέμβριος + Δεκέμβριος", amt:260.00, how:"Χιλιοστά", split:[50.70,71.17,73.45,64.68], status:"Πληρώθηκε από Νατάσα"}
-  ],
-  history: [
-    {m:"Δεκέμβριος 2026", v:[107.26,144.50,148.65,132.69], open:true},
-    {m:"Νοέμβριος 2026", v:[111.84,150.95,155.30,138.54]},
-    {m:"Οκτώβριος 2026", v:[64.66,78.08,79.58,73.82]},
-    {m:"Σεπτέμβριος 2026", v:[48.40,61.88,63.38,57.60]},
-    {m:"Αύγουστος 2026", v:[40.46,53.78,55.25,49.55]},
-    {m:"Ιούλιος 2026", v:[47.74,60.95,62.42,56.75]},
-    {m:"Ιούνιος 2026", v:[20.35,28.57,29.48,25.96]},
-    {m:"Μάιος 2026", v:[70.47,92.86,95.36,85.76]}
-  ]
-};
 const short = ["Άννα Μαρία","Θέμις","Νατάσα","Mr. Awu"];
 const colors = ["#0b4f8a","#c1121f","#d9822b","#5a7d3a"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur = n => n.toLocaleString("el-GR",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
 const $ = id => document.getElementById(id);
 
+function render(D) {
 $("month-line").textContent = "Κοινόχρηστα " + D.month;
 $("due-box").innerHTML = `<span>Εξόφληση έως</span><b class="num">${esc(D.due)}</b>`;
 
@@ -224,6 +198,13 @@ $("hist").innerHTML = D.history.map(h => {
 $("mil").innerHTML = `<thead><tr><th>Ιδιοκτήτης</th><th class="r">Χιλιοστά</th><th class="r">Ποσοστό</th></tr></thead><tbody>${D.owners.map(o => `<tr><td>${esc(o.name)}</td><td class="r num">${o.mil.toFixed(2).replace(".", ",")}</td><td class="r num">${(o.mil/10).toFixed(2).replace(".", ",")}%</td></tr>`).join("")}</tbody>`;
 $("ref-ex").textContent = D.refEx;
 $("foot").textContent = `Διαχείριση: Ριρής · Τελευταία ενημέρωση ${D.updated}`;
+}
+const load = () => fetch("data.json?t=" + Date.now(), {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => { $("month-line").textContent = "Δεν φορτώθηκαν τα στοιχεία. Ανανεώστε τη σελίδα."; });
+load();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 }
 </script>
 </body>
